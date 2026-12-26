@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in the pipeline, setup or agent behaviour is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach live malware, real sample hashes from your environment, or credentials.**
+        Security weaknesses in isolation or the guard hook → use *Security → Report a vulnerability* instead.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Area
+      options: [Host setup, Guest setup, Stage 1 static, Stage 2 dynamic, Stage 3 debug, Stage 4 report, Stage 5 YARA, Bootstrap runbook, Docs]
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Debian 12 / VMware Workstation 17.6 / Windows 10 LTSC 2021 guest / Claude Code 2.x"
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log excerpt
+      description: From cases/<id>/logs/orchestrator.log or the guest runner.log. Redact paths/usernames if needed.
+      render: text

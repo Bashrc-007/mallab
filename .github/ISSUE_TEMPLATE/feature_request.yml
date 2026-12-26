@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a new collector, MCP integration, detection output or workflow improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Analyst problem this solves
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: The change keeps "agent has no shell/web", "only text evidence on the host" and "binaries leave the guest encrypted".
+          required: true

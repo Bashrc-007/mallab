@@ -1,0 +1,22 @@
+id,type,value,context,source,confidence,status
+I-01,SHA-256,08d404f0363aaf19a59fac7895f28d28bfa6972df00cded3cd6f3fa0d400dd1c,Sample (njRAT stub),"Observed: run_meta.json#launch, sample_info.json#sha256",High,Suspicious
+I-02,SHA-1,73809ccb8956a77a24e54e0d12654fec1160a983,Sample,Static: pe.json#sha1,High,Suspicious
+I-03,MD5,091452d705182920d645372278811fd8,Sample,Static: sample_info.json#md5,High,Suspicious
+I-04,Imphash,f34d5f2d4577ed6d9ceec516c1f5a744,Generic .NET loader import table: do not use alone,Static: pe.json#imphash,Low,Suspicious
+I-05,PE trait,"non-standard section .dnmd (11,776 bytes raw) holding a second copy of the .NET strings",Build/packer artefact; clustering hint,Static: pe.json#sections; FLOSS offsets 30688-32048,Low,Suspicious
+I-06,Mutex,s981slcqvpg7,Single-instance lock,"Static: Program.cs:29,141",High,Suspicious
+I-07,Registry key,HKCU\Software\s981slcqvpg7,"Keylog and plugin store, operator values","Static: Program.cs:195-232,321,465",High,Suspicious
+I-08,Registry value,HKCU\Software\s981slcqvpg7\[kl],Keylog buffer (last 20 KB),"Static: Keylogger.cs:32,213",High,Suspicious
+I-09,Registry value,HKCU\Software\s981slcqvpg7\<32 hex chars> (REG_BINARY),Cached operator plugin,Static: Program.cs:580,High,Suspicious
+I-10,Registry value,HKCU\di = !,njRAT start marker,Static: Program.cs:133,Medium,Suspicious
+I-11,Command line,"cmd.exe /C Y /N /D Y /T 1 & Del ""<path to stub>"" (hidden window)",Uninstall / self-delete,Static: Program.cs:472,High,Suspicious
+I-12,File path,"%TEMP%\tmp*.tmp.<ext>, %TEMP%\tmp*.tmp.exe",Payloads from rn / up,"Static: Program.cs:551,743",Low (generic name),Suspicious
+I-13,Process behaviour,windowless .NET process that loads avicap32.dll and resolves *.juarabet99[.]co,Behavioural pivot,Observed DNS + Static P/Invoke,Medium,Suspicious
+I-14,Domain,m.juarabet99[.]co,C2 and pre-C2 GET #1-#2,"Observed: dns.tsv at 10:04:49, 10:05:11, 10:07:48; Static: Program.cs:25",High,Suspicious
+I-15,Domain,www.m.juarabet99[.]co,Pre-C2 GET #3-#4,"Observed: dns.tsv 10:05:32, 10:05:53",High,Suspicious
+I-16,Domain,c2.m.juarabet99[.]co,Pre-C2 GET #5-#6,"Observed: dns.tsv 10:06:14, 10:06:35",High,Suspicious
+I-17,Domain,backdoor.m.juarabet99[.]co,Pre-C2 GET #7-#8,"Observed: dns.tsv 10:06:56, 10:07:17",High,Suspicious
+I-18,URL,"hxxp:// and hxxps:// + each of the 4 hosts (8 URLs, path /)",Pre-C2 web requests,"Static: Program.cs:62-114; Observed: TCP :80/:443 attempts (procmon.csv TCP Reconnect, PID 2316)",Medium,Suspicious
+I-19,Endpoint,"m.juarabet99[.]co:443/tcp, cleartext (no TLS)",Raw njRAT C2,"Static: Program.cs:27,918; C2 DNS Observed",High,Suspicious
+I-20,Payload,client's first bytes <digits>\x00ll|'|'|TllBTiBDQVRf,Registration beacon,"Static: Program.cs:234-244,848",High,Suspicious
+I-21,Payload,"|'|'| field separator, <digits>\x00 framing",njRAT protocol (all builds),"Static: Program.cs:31,848",Medium,Suspicious

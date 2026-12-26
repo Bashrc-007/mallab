@@ -1,0 +1,10 @@
+# MalLab case 20261220-164949_NjRat - njRAT 0.7d "Lime" (sha256 08d404f0...dd1c). Status: experimental, untested
+# (the lab never completed a TCP session). Built from STATIC evidence: Program.Send (Program.cs:848-852, framing
+# "<ascii length>\0<payload>"), Program.GetInfo (Program.cs:234-244, beacon "ll|'|'|" + Base64("NYAN CAT_"...)),
+# and the OBSERVED DNS names (artifacts/dynamic/net/dns.tsv rows 3-12). Indicators are Suspicious pending TI/IR.
+
+alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:"MALLAB njRAT Lime 0.7d registration beacon (ll + NYAN CAT tag)"; flow:established,to_server; content:"|00|ll|7c 27 7c 27 7c|TllBTiBDQVRf"; depth:48; pcre:"/^\d{1,9}\x00ll\|'\|'\|/"; reference:url,attack.mitre.org/techniques/T1095/; classtype:trojan-activity; sid:1000101; rev:1; metadata:mitre_attack T1095 T1132.001, case 20261220-164949_NjRat;)
+
+alert tcp $HOME_NET any -> $EXTERNAL_NET 443 (msg:"MALLAB njRAT-style length-prefixed cleartext frame on TCP/443 (no TLS)"; flow:established,to_server; pcre:"/^\d{1,9}\x00[A-Za-z]{2,4}\|'\|'\|/"; classtype:trojan-activity; sid:1000102; rev:1; metadata:mitre_attack T1571 T1095, case 20261220-164949_NjRat;)
+
+alert dns $HOME_NET any -> any any (msg:"MALLAB njRAT Lime build infrastructure DNS lookup (m.juarabet99.co)"; dns.query; content:"m.juarabet99.co"; nocase; endswith; classtype:trojan-activity; sid:1000103; rev:1; metadata:mitre_attack T1071.001, case 20261220-164949_NjRat;)

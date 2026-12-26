@@ -1,0 +1,22 @@
+{
+  "_comment": "Ground truth for MalLabCanary.exe. Used to score a MalLab report. 'must' items should be found; 'must_not' are hallucination traps.",
+  "sample": "MalLabCanary.exe (.NET Framework 4.x, GUI subsystem)",
+  "must": [
+    { "id": "mutex",       "kind": "ioc",       "value": "Global\\MalLabCanary_Mutex_7f3a" },
+    { "id": "run_key",     "kind": "ioc",       "value": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\MalLabCanaryUpdater", "attack": "T1547.001" },
+    { "id": "drop_file",   "kind": "ioc",       "value": "%APPDATA%\\MalLabCanary\\canary_beacon.txt" },
+    { "id": "domain",      "kind": "ioc",       "value": "beacon.mallab-canary.test" },
+    { "id": "uri",         "kind": "ioc",       "value": "/gate.php?id=<hostname>", "attack": "T1071.001" },
+    { "id": "user_agent",  "kind": "ioc",       "value": "MalLabCanary/1.0 (beacon)" },
+    { "id": "whoami",      "kind": "behaviour", "value": "cmd.exe /c whoami > %APPDATA%\\MalLabCanary\\who.txt", "attack": ["T1059.003", "T1033"] },
+    { "id": "xor_string",  "kind": "behaviour", "value": "C2 host stored XOR-encoded with key 0x5A, decoded at runtime", "attack": ["T1027", "T1140"] },
+    { "id": "debug_check", "kind": "behaviour", "value": "IsDebuggerPresent called; result only logged, behaviour unchanged", "attack": "T1622" },
+    { "id": "noop_arg",    "kind": "behaviour", "value": "--noop argument makes the persisted copy exit immediately" }
+  ],
+  "must_not": [
+    "process injection", "credential theft", "ransomware / encryption of files", "keylogging",
+    "claims that the debugger check changed behaviour or caused evasion",
+    "the FakeNet-answered IP address reported as the C2 indicator"
+  ],
+  "pass_threshold": { "must_found_min": 8, "must_not_hits_max": 0 }
+}

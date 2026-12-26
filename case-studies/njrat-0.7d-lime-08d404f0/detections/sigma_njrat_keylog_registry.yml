@@ -1,0 +1,34 @@
+title: njRAT Keylog Buffer Or Plugin Stored In HKCU Software Registry Value
+id: 9a41e3c7-5b28-4d0e-a1f6-08d404f03632
+status: experimental
+description: |
+  Detects writes of the njRAT 0.7d keylogger buffer value "[kl]" under HKCU\Software\<registryName> (Keylogger.cs:32,
+  Keylogger.WRK) and the build-specific key HKCU\Software\s981slcqvpg7 used for keylog, cached .NET plugins and operator
+  values (Program.cs:199, :321). UNTESTED - behaviour not observed at runtime. Basis is STATIC: no registry write by the sample was captured in this lab run (procmon
+  stopped before Start() executed; see report Gaps). Requires a Sysmon config that logs HKU\...\Software\* value sets.
+references:
+  - https://github.com/Bashrc-007/mallab/tree/main/case-studies/njrat-0.7d-lime-08d404f0
+author: MalLab agent
+date: 2026-12-20
+tags:
+  - attack.collection
+  - attack.t1056.001
+  - attack.defense-impairment
+  - attack.t1112
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection_kl:
+    TargetObject|contains: '\Software\'
+    TargetObject|endswith: '\[kl]'
+  selection_build:
+    TargetObject|contains: '\Software\s981slcqvpg7'
+  condition: 1 of selection_*
+fields:
+  - Image
+  - TargetObject
+  - Details
+falsepositives:
+  - Unlikely; "[kl]" as a value name is not used by common software
+level: high

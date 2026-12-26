@@ -1,0 +1,142 @@
+{
+  "name": "MalLab case study - njRAT 0.7d Lime (08d404f0)",
+  "versions": {
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Score 2 = observed at runtime, 1 = static (decompiled code). Indicators are Suspicious pending TI/IR.",
+  "techniques": [
+    {
+      "techniqueID": "T1106",
+      "tactic": "execution",
+      "score": 1,
+      "comment": "Static. Native API - explained in section 5.1.1; detected by: YARA rule 2 ($cam)"
+    },
+    {
+      "techniqueID": "T1059.003",
+      "tactic": "execution",
+      "score": 1,
+      "comment": "Static. Windows Command Shell - explained in section 3.2.3; detected by: YARA rule 2 ($selfdel); Sigma 7.3.3; I-11"
+    },
+    {
+      "techniqueID": "T1620",
+      "tactic": "stealth",
+      "score": 1,
+      "comment": "Static. Reflective Code Loading - explained in section 3.2.1; detected by: -"
+    },
+    {
+      "techniqueID": "T1027.011",
+      "tactic": "stealth",
+      "score": 1,
+      "comment": "Static. Fileless Storage - explained in section 3.2.2; detected by: Sigma 7.3.2 (build key); I-09"
+    },
+    {
+      "techniqueID": "T1070.004",
+      "tactic": "stealth",
+      "score": 1,
+      "comment": "Static. File Deletion - explained in section 3.2.3; detected by: YARA rule 2; Sigma 7.3.3; I-11"
+    },
+    {
+      "techniqueID": "T1564.003",
+      "tactic": "stealth",
+      "score": 1,
+      "comment": "Static. Hidden Window - explained in section 3.2.3; detected by: Sigma 7.3.3 (hidden cmd.exe)"
+    },
+    {
+      "techniqueID": "T1112",
+      "tactic": "defense-impairment",
+      "score": 1,
+      "comment": "Static. Modify Registry - explained in section 5.4.1; detected by: YARA rule 1 ($mutex); Sigma 7.3.2; I-07, I-10"
+    },
+    {
+      "techniqueID": "T1010",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "Static. Application Window Discovery - explained in section 5.5.1; detected by: -"
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "Static. System Information Discovery - explained in section 5.5.2; detected by: -"
+    },
+    {
+      "techniqueID": "T1033",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "Static. System Owner/User Discovery - explained in section 5.5.2; detected by: -"
+    },
+    {
+      "techniqueID": "T1120",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "Static. Peripheral Device Discovery - explained in section 5.5.3; detected by: YARA rule 2 ($cam)"
+    },
+    {
+      "techniqueID": "T1056.001",
+      "tactic": "collection",
+      "score": 1,
+      "comment": "Static. Keylogging - explained in section 5.6.1; detected by: YARA rule 2 ($kl); Sigma 7.3.2; I-08"
+    },
+    {
+      "techniqueID": "T1113",
+      "tactic": "collection",
+      "score": 1,
+      "comment": "Static. Screen Capture - explained in section 5.6.2; detected by: -"
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 2,
+      "comment": "Observed. Web Protocols - explained in section 5.7.1; detected by: YARA rule 1 ($url_*); Sigma 7.3.1; SID 1000103; I-14 to I-18"
+    },
+    {
+      "techniqueID": "T1095",
+      "tactic": "command-and-control",
+      "score": 1,
+      "comment": "Static (connect DNS Observed). Non-Application Layer Protocol - explained in section 5.7.2; detected by: YARA rule 1; Sigma 7.3.1 (DNS side); SIDs 1000101 / 1000102; I-19, I-20"
+    },
+    {
+      "techniqueID": "T1571",
+      "tactic": "command-and-control",
+      "score": 1,
+      "comment": "Static. Non-Standard Port - explained in section 5.7.3; detected by: SID 1000102; I-19"
+    },
+    {
+      "techniqueID": "T1132.001",
+      "tactic": "command-and-control",
+      "score": 1,
+      "comment": "Static. Standard Encoding - explained in section 5.7.4; detected by: YARA rules 1 / 2 ($victim / $nyan); SID 1000101; I-20"
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 1,
+      "comment": "Static. Ingress Tool Transfer - explained in section 5.7.5; detected by: I-12"
+    },
+    {
+      "techniqueID": "T1041",
+      "tactic": "exfiltration",
+      "score": 1,
+      "comment": "Static. Exfiltration Over C2 Channel - explained in section 5.8.1; detected by: SID 1000102"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffe766",
+      "#ff6666"
+    ],
+    "minValue": 1,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "Static (code)",
+      "color": "#ffe766"
+    },
+    {
+      "label": "Observed (runtime)",
+      "color": "#ff6666"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# --- Lab runtime data: never commit ---
+config/lab.json
+cases/*
+inbox/*
+BOOTSTRAP_STATE.md
+bootstrap/
+*.7z
+*.zip
+*.pcap
+*.pcapng
+*.dmp
+*.vmdk
+*.vmx
+*.vmsd
+*.vmem
+*.nvram
+
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# --- Build outputs ---
+*.exe
+*.dll
+*.pdb
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+!inbox/.gitkeep
+!cases/.gitkeep

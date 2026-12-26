@@ -1,0 +1,32 @@
+title: njRAT-Style Self-Delete Via cmd Choice Delay
+id: 2b7c5e1a-9d3f-4a60-8c71-08d404f03631
+status: experimental
+description: |
+  Detects the njRAT/Bladabindi uninstall self-delete command line "cmd.exe /C Y /N /D Y /T 1 & Del "<self>"" (a CHOICE-style
+  1-second delay followed by deleting the stub). UNTESTED - behaviour not observed at runtime. Basis is STATIC only: Lime.Program.Uninstall (Program.cs:472) in MalLab case
+  20261220-164949_NjRat; it fires on C2 commands "un ~" / "up" and was not triggered during detonation (no C2 reply possible).
+references:
+  - https://github.com/Bashrc-007/mallab/tree/main/case-studies/njrat-0.7d-lime-08d404f0
+author: MalLab agent
+date: 2026-12-20
+tags:
+  - attack.stealth
+  - attack.t1070.004
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    - Image|endswith: '\cmd.exe'
+    - OriginalFileName: 'Cmd.Exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - '/C Y /N /D Y /T 1'
+      - '& Del '
+  condition: all of selection_*
+fields:
+  - ParentImage
+  - CommandLine
+falsepositives:
+  - Rare; some installers use choice-based delays before deleting themselves. Review ParentImage location (e.g. %TEMP%, Downloads)
+level: high

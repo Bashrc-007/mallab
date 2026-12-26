@@ -1,0 +1,31 @@
+title: DNS Query For njRAT Lime Build Infrastructure (juarabet99.co)
+id: 6f0d2a8e-4c1b-4f43-9e2a-08d404f03630
+status: experimental
+description: |
+  Detects DNS lookups of m.juarabet99.co and its www./c2./backdoor. subdomains. In MalLab case 20261220-164949_NjRat
+  the njRAT 0.7d sample (sha256 08d404f0...dd1c) queried all four names in sequence, each twice (http then https
+  WebClient GET), then m.juarabet99.co again for the raw TCP/443 C2 (Observed: sysmon.json EID 22, fakenet.log lines 24-172).
+  Indicators are Suspicious pending TI confirmation.
+references:
+  - https://github.com/Bashrc-007/mallab/tree/main/case-studies/njrat-0.7d-lime-08d404f0
+author: MalLab agent
+date: 2026-12-20
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+  - attack.t1095
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName|endswith:
+      - 'm.juarabet99.co'
+  condition: selection
+fields:
+  - Image
+  - QueryName
+  - QueryResults
+falsepositives:
+  - Users browsing the juarabet99.co website (the domain may also host legitimate-looking web content); verify the requesting Image
+level: high

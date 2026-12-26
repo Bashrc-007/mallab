@@ -1,0 +1,69 @@
+{
+  "_comment": "Copy to config\\lab.json and edit. Paths are Windows paths on the HOST unless the key says Guest.",
+
+  "LabRoot": "C:\\MalLab",
+
+  "VMware": {
+    "Vmrun": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmrun.exe",
+    "Vmx": "D:\\VMs\\FLARE-W11\\FLARE-W11.vmx",
+    "VmEncryptionPassword": "",
+    "HostType": "ws",
+    "Snapshot": "clean-ready",
+    "StartMode": "nogui"
+  },
+
+  "Guest": {
+    "User": "analyst",
+    "Password": "CHANGE_ME",
+    "IP": "192.168.56.20",
+    "LabDir": "C:\\lab",
+    "SevenZip": "C:\\Program Files\\7-Zip\\7z.exe",
+    "PowerShell": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+
+  "Network": {
+    "HostOnlyHostIP": "192.168.56.1",
+    "HostOnlySubnet": "192.168.56.0/24",
+    "GhidraMcpPort": 8000,
+    "X64dbgMcpPort": 3000
+  },
+
+  "Samples": {
+    "ArchivePassword": "infected",
+    "HostSevenZip": "C:\\Program Files\\7-Zip\\7z.exe",
+    "PreserveBinaryArtifacts": true
+  },
+
+  "Stages": {
+    "Static": true,
+    "Dynamic": true,
+    "Debug": "auto",
+    "Report": true,
+    "YaraValidate": true
+  },
+
+  "Dynamic": {
+    "DefaultDurationSec": 180,
+    "MaxDurationSec": 600,
+    "ScreenshotEverySec": 20,
+    "RunElevated": true,
+    "FakeNet": true
+  },
+
+  "Claude": {
+    "Exe": "claude",
+    "Model": "opus",
+    "ModelReport": "opus",
+    "MaxTurns": { "Static": 60, "Debug": 80, "Report": 40, "YaraFix": 15 },
+    "MaxBudgetUsdPerStage": 0
+  },
+
+  "Timeouts": {
+    "ToolsReadySec": 300,
+    "StaticSec": 1200,
+    "GhidraReadySec": 1200,
+    "X64dbgReadySec": 180,
+    "DynamicSlackSec": 300,
+    "YaraSec": 600
+  }
+}

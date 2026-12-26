@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": ["Read", "Grep", "Glob", "Write", "Edit", "TodoWrite", "mcp__labtools", "mcp__ghidra", "mcp__x64dbg"],
+    "deny": ["Bash", "WebFetch", "WebSearch", "NotebookEdit"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Write|Edit|MultiEdit|Grep|Glob|Bash|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "\"{{PYTHON}}\" \"{{LAB_ROOT}}/agent/hooks/guard.py\"", "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}
